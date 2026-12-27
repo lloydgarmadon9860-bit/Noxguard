@@ -1,4 +1,4 @@
-"""Torn Toys relay: passes messages between the players of a room. The game itself runs on the headsets.
+"""Torn Stars relay: passes messages between the players of a room. The game itself runs on the headsets.
 
   wss://<host>/v<N>/room/<CODE>  join (or open) the room with that code. N: version of the game, versions do not mix
   wss://<host>/v<N>/public       join a public room with a free place, or open a new one
@@ -251,7 +251,7 @@ async def main():
                 os.unlink(sock)
             await asyncio.start_unix_server(desk, sock)
             os.chmod(sock, 0o660)
-        print(f"Torn Toys relay on port {port}, NOXGUARD {noxguard.VERSION} ({guard.mode})", flush=True)
+        print(f"Torn Stars relay on port {port}, NOXGUARD {noxguard.VERSION} ({guard.mode})", flush=True)
         await asyncio.Future()
 
 

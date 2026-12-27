@@ -1,6 +1,6 @@
 # NOXGUARD
 
-A small, fast **anticheat for online VR games made in Godot**. It was built for the game *Torn Toys*,
+A small, fast **anticheat for online VR games made in Godot**. It was built for the game *Torn Stars*,
 but the server part works for any game that uses a simple WebSocket relay to pass messages between players.
 
 It has three parts:
@@ -56,13 +56,13 @@ hacks, far-away hits, message bombs, flooding and repeat cheating — next to ho
 
 ## Put it in your own game
 
-It is not copy-and-play yet: it knows the messages of *Torn Toys*. For another game you change two things.
+It is not copy-and-play yet: it knows the messages of *Torn Stars*. For another game you change two things.
 
 **On the server** (`noxguard.py`): the list of messages and their numbers at the top, `LIMITS` (how many and how big),
 `HOST_ONLY`, `NEAR`, the speeds, and `_moved` (how a position message looks). The door, bans, signatures, diary and the
 `nox` command stay as they are.
 
-**In the game** (the files in `godot/` are from Torn Toys, as an example):
+**In the game** (the files in `godot/` are from Torn Stars, as an example):
 
 | File | What it does |
 |---|---|

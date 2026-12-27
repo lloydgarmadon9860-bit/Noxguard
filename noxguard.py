@@ -1,4 +1,4 @@
-"""NOXGUARD: the anticheat of Torn Toys. It runs inside the server and looks at every message before anybody gets it.
+"""NOXGUARD: the anticheat of Torn Stars. It runs inside the server and looks at every message before anybody gets it.
 
 What it does
  1. Who are you?   Every headset has to sign a random question with its own secret key. So a ban counts for that headset,
@@ -28,16 +28,16 @@ ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 PLAYER, CREATOR, MOD, OWNER = 0, 1, 2, 3
 
 (STATE, PROFILE, PUNCH, TOY, RESET, GRAB, DROP, TEAR, ARM, DOCK, STITCH, HEART_OUT, HEART_IN, DIE, WORLD, POP, PEEL, ROUND, ASK, PROOF,
- STAFF, VOICE, WILD, BIT, LAB) = range(25)
+ STAFF, VOICE, WILD, BIT, LAB, CAM, GLASS, MEDIC) = range(28)
 
 #            messages per second (and how many at once), biggest size
 LIMITS = {STATE: (260, 400, 80), VOICE: (70, 140, 1400), TOY: (160, 260, 1200), ARM: (120, 200, 400), PROFILE: (4, 12, 6000), PUNCH: (24, 50, 400),
           RESET: (3, 8, 200), GRAB: (15, 40, 800), DROP: (15, 40, 800), TEAR: (8, 24, 300), DOCK: (6, 15, 300), STITCH: (10, 25, 300), HEART_OUT: (5, 12, 300),
           HEART_IN: (5, 12, 300), DIE: (6, 20, 300), WORLD: (8, 20, 16384), POP: (15, 40, 200), PEEL: (10, 25, 300), ROUND: (20, 60, 2000), ASK: (12, 40, 300),
-          PROOF: (12, 40, 6000), STAFF: (15, 40, 3000), WILD: (20, 60, 3000), BIT: (30, 80, 1500), LAB: (40, 100, 14000)}
+          PROOF: (12, 40, 6000), STAFF: (15, 40, 3000), WILD: (20, 60, 3000), BIT: (30, 80, 1500), LAB: (40, 100, 14000), CAM: (14, 40, 160), GLASS: (20, 60, 400), MEDIC: (10, 30, 200)}
 HOST_ONLY = {ROUND: {"start", "lobby", "count", "call", "rise", "stop", "end", "time", "roar", "pick", "fix", "caught", "drop"},
              LAB: {"rivals", "contest", "tear", "ball", "kick", "live", "end"}}
-NEAR = {PUNCH: 7.0, TEAR: 9.0, HEART_OUT: 7.0, HEART_IN: 7.0, DOCK: 7.0, STITCH: 7.0, PEEL: 7.0, DIE: 12.0, GRAB: 10.0, BIT: 7.0}  # metres to the player it is done to
+NEAR = {PUNCH: 7.0, TEAR: 9.0, HEART_OUT: 7.0, HEART_IN: 7.0, DOCK: 7.0, STITCH: 7.0, PEEL: 7.0, DIE: 12.0, GRAB: 10.0, BIT: 7.0, GLASS: 16.0, MEDIC: 7.0}  # metres to the player it is done to
 SPEED = 19.0        # metres per second over two seconds. The fastest honest jump is 8.6, a big monster falling is about 15
 ARM = 4.2           # head to hand in metres, the biggest monster with long arms has about 3
 JUMPS = (6, 0.12)   # doors, rounds and waking up move you at once: six at a time, a new one every eight seconds
