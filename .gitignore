@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/data/
+*.sock
+noxguard.json
+diary.log
+diary.old.log
+.env

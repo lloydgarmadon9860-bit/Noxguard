@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Talk to NOXGUARD on this computer. Usage: nox status | ban CODE [hours] [why] | unban CODE | watch | guard"""
+import json, socket, sys
+SOCK = __import__("os").environ.get("NOX_SOCKET", "/run/noxguard/nox.sock")
+def ask(d):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    try: s.connect(SOCK)
+    except OSError: print("Cannot reach the server. Is it running? (systemctl status torntoys)"); sys.exit(1)
+    s.sendall((json.dumps(d) + "\n").encode()); print(s.makefile().readline().strip())
+a = sys.argv[1:] or ["status"]
+cmd = a[0]
+if cmd == "status": ask({"do": "status"})
+elif cmd == "ban" and len(a) >= 2: ask({"do": "ban", "who": a[1], "hours": float(a[2]) if len(a) > 2 else 24, "why": a[3] if len(a) > 3 else "by hand"})
+elif cmd == "unban" and len(a) >= 2: ask({"do": "unban", "who": a[1]})
+elif cmd in ("watch", "guard"): ask({"do": "mode", "mode": cmd})
+else: print(__doc__)
