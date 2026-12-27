@@ -1,4 +1,4 @@
-# Running the Torn Toys server (with NOXGUARD) on your Raspberry Pi 5
+# Running the Torn Stars server (with NOXGUARD) on your Raspberry Pi 5
 
 The game plays on the headsets. The server only passes messages between friends and runs **NOXGUARD**, the anticheat.
 A Raspberry Pi 5 with 2–8 GB is plenty (a full room of 8 players is a tiny bit of work for it).
@@ -25,7 +25,7 @@ Make a service:
 ```bash
 sudo tee /etc/systemd/system/torntoys.service >/dev/null <<SERVICE
 [Unit]
-Description=Torn Toys server with NOXGUARD
+Description=Torn Stars server with NOXGUARD
 After=network.target
 [Service]
 User=$USER
